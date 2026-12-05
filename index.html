@@ -1,0 +1,178 @@
+
+<head>
+    <title>&#128526;My Super Cool Quiz&#128526;</title>
+    <link rel="stylesheet" href="./quiz.css">
+</head>
+<body>
+    <div class="question">
+        <h1 class="title" id="title">What is your name?</h1>
+        <div class="options">
+            <button id="0" onclick="clickAnswer(0)">1</button>
+            <button id="1" onclick="clickAnswer(1)">2</button>
+            <button id="2" onclick="clickAnswer(2)">3</button>
+            <button id="3" onclick="clickAnswer(3)">4</button>
+            <button id="4" onclick="clickAnswer(4)">5</button>
+            <button id="5" onclick="clickAnswer(5)">6</button>
+            <button id="6" onclick="clickAnswer(6)">7</button>
+        </div>  
+        <div class="navigation">
+            <button onclick="next()" id="nextButton">Next</button>
+        </div>
+    </div>
+
+    <div id="result"></div>
+    <div id="gifContainer"></div>
+
+
+
+    <script>
+        let peeps = [
+            { name: "Dipper", selects: 0, gifUrl: "https://media.tenor.com/ntEQvg3xfbAAAAAi/dipper-pines-dipper.gif" },
+            { name: "George and Harold", selects: 0, gifUrl: "https://c.tenor.com/nuxMXWzo7J0AAAAC/tenor.gif" },
+            { name: "Dipper (again)", selects: 0, gifUrl: "https://media1.tenor.com/m/XTsqRj96z2cAAAAC/dipper-thinking.gif" },
+            { name: "Paul", selects: 0, gifUrl: "https://media1.tenor.com/m/8Y4tlL5MQFEAAAAC/dune-dune-part-2.gif" },
+            { name: "Mason", selects: 0, gifUrl: "https://media1.tenor.com/m/V__CYwf6bWEAAAAC/kraze-gekyume.gif" },
+            { name: "Devan", selects: 0, gifUrl: "https://media1.tenor.com/m/ZRc1-NFEPoEAAAAd/devan-malayalam.gif" },
+            { name: "Edwin", selects: 0, gifUrl: "https://media1.tenor.com/m/RSyvxHdC4GwAAAAd/hello-edwin.gif" }
+        ];
+
+        let questions = [
+            { 
+                title: "&#128526;What are you reading?",
+                options: [
+                    "Jounal 3",
+                    "Captain Underpants",
+                    "The Hollow Ones",
+                    "Dune",
+                    "User Manual",
+                    "Documentation",
+                    "Comic Books"
+                ]
+            },
+            {
+                title: "What do you do every day?",
+                options: [
+                    "Brush our teeth",
+                    "Comb our hair",
+                    "Eat breakfast",
+                    "Go to sleep",
+                    "Drink water",
+                    "Eat lunch",
+                    "Shoot fire"
+                ]
+            },
+            {
+                title: "What is your favorite color?",
+                options: [
+                    "Blue.  No yellow!",
+                    "Green",
+                    "Orange",
+                    "(Black) Pink",
+                    "Cyan (sus)",
+                    "Orange again",
+                    "Purple"
+                ]
+            },
+            {
+                title: "Where do you live?",
+                options: [
+                    "Right behind you",
+                    "Manhattan",
+                    "Bell Labs",
+                    "Under the declaration of independence",
+                    "Tree house",
+                    "In a pineapple under the sea",
+                    "Astoria"
+                ]
+            }
+        ];
+
+        let questionIndex = 0;
+        let answers = [];
+        for (let i = 0; i < questions.length; i++) {
+            answers.push(-1);
+        }
+        let finalAnswer;
+        let finalGif;
+        
+        
+        function renderQuestion() {
+            document.getElementById("title").innerHTML = questions[questionIndex].title;
+
+            for (let i = 0; i < 7; i++) {
+                let answerElemental = document.getElementById(i);
+                answerElemental.innerText = questions[questionIndex].options[i];
+
+                if (answers[questionIndex] == i) {
+                    answerElemental.style = "background-color: purple";
+                }
+                else {
+                    answerElemental.style = "background-color: default";
+                }
+            }
+            
+            if (questionIndex == questions.length - 1) {
+                document.getElementById("nextButton").innerText = "Finish";
+            }
+            else {
+                document.getElementById("nextButton").innerText = "Next";
+            }
+
+            if (finalAnswer) {
+                document.getElementById("result").innerText = finalAnswer;
+                document.getElementById("gifContainer").innerHTML = `<img src='${finalGif}'/>`
+            }
+        }
+        renderQuestion();
+
+        function next() {
+
+            if (questionIndex == questions.length - 1) {
+                finish();
+                return;
+            }
+
+            if (answers[questionIndex] == -1) {
+                alert("You need to answer the question silly!");
+            }
+            else {
+                questionIndex += 1;
+            }
+            renderQuestion();
+        };
+
+        function finish() {
+            console.log(answers);
+            for (let i = 0; i < answers.length; i++) {
+                peeps[answers[i]].selects += 1;
+            }
+
+            console.log(peeps);
+
+            let highestClicks = 0;
+            let highestName = "";
+            let highestGif = "";
+            for (let i = 0; i < peeps.length; i++) {
+                if (peeps[i].selects > highestClicks) {
+                    highestClicks = peeps[i].selects;
+                    highestName = peeps[i].name;
+                    highestGif = peeps[i].gifUrl;
+                }
+            }
+
+            finalAnswer = highestName;
+            finalGif = highestGif;
+            console.log(finalAnswer);
+            renderQuestion();
+        }
+
+
+        function clickAnswer(currentAnswer) {
+            answers[questionIndex] = currentAnswer;
+            renderQuestion();
+            console.log("Answer clicked!" + currentAnswer);
+        }
+
+    </script>
+
+</body>
